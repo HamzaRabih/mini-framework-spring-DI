@@ -1,0 +1,18 @@
+<beans>
+
+    <!-- Injection par constructeur -->
+        <bean id="metier" class="ma.enset.iibdcc.metier.MetierImpl">
+        <constructor-arg ref="dao"/>
+    </bean>
+
+    <!-- Bean Repository
+    <bean id="dao" class="ma.enset.iibdcc.dao.DaoImpl"/>-->
+
+    <!-- Bean Repository -->
+    <bean id="dao" class="ma.enset.iibdcc.extention.DaoImplV2"/>
+    <!-- Injection par Setter -->
+    <bean id="controller" class="ma.enset.iibdcc.Controller">
+        <property name="service" ref="metier"/>
+    </bean>
+
+</beans>
